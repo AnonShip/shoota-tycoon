@@ -1,0 +1,3 @@
+[gd_scene format=3 uid="uid://cqmoye24tgrtb"]
+
+[node name="PlayerCharacter" type="CharacterBody3D"]

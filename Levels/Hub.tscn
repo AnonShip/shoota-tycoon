@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://58j2u8ro1eij"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_82nlh"]
+
+[node name="Hub" type="Node3D"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_82nlh")
+debug_color = Color(0.499961, 0.721461, 0.733581, 0.42)

@@ -1,0 +1,29 @@
+[gd_scene load_steps=2 format=3 uid="uid://jucrra1kk70y"]
+
+[ext_resource type="Script" uid="uid://bxkkeeemvaci8" path="res://Scripting/MainManu.gd" id="1_uahxu"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_uahxu")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Label" type="Label" parent="CanvasLayer"]
+offset_right = 88.0
+offset_bottom = 23.0
+text = "Main Menu"
+
+[node name="New Game" type="Button" parent="CanvasLayer"]
+offset_left = 639.0
+offset_top = 318.0
+offset_right = 745.0
+offset_bottom = 349.0
+text = "START GAME"
+
+[node name="Load Game" type="Button" parent="CanvasLayer"]
+offset_right = 8.0
+offset_bottom = 8.0
+
+[connection signal="pressed" from="CanvasLayer/New Game" to="." method="_on_new_game_pressed"]
+[connection signal="pressed" from="CanvasLayer/Load Game" to="." method="_on_load_game_pressed"]

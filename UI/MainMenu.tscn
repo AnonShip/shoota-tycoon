@@ -15,15 +15,18 @@ offset_bottom = 23.0
 text = "Main Menu"
 
 [node name="New Game" type="Button" parent="CanvasLayer"]
-offset_left = 639.0
-offset_top = 318.0
-offset_right = 745.0
-offset_bottom = 349.0
+offset_left = 518.0
+offset_top = 319.0
+offset_right = 624.0
+offset_bottom = 350.0
 text = "START GAME"
 
 [node name="Load Game" type="Button" parent="CanvasLayer"]
-offset_right = 8.0
-offset_bottom = 8.0
+offset_left = 523.0
+offset_top = 386.0
+offset_right = 625.0
+offset_bottom = 417.0
+text = "LOAD GAME"
 
 [connection signal="pressed" from="CanvasLayer/New Game" to="." method="_on_new_game_pressed"]
 [connection signal="pressed" from="CanvasLayer/Load Game" to="." method="_on_load_game_pressed"]

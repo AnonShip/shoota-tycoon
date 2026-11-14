@@ -28,6 +28,7 @@ func _save():
 	var file = FileAccess.open(save_loc, FileAccess.WRITE)
 	file.store_var(contents_to_save.duplicate())
 	file.close()
+	print("saved")
 
 func _load():
 	var file = FileAccess.open(save_loc, FileAccess.READ)
@@ -35,7 +36,5 @@ func _load():
 	file.close()
 	
 	var save_data = data.duplicate()
-	for i in contents_to_save:
-		for d in save_data:
-			if i.key == d.key:
-				i.value = d.value
+	contents_to_save = save_data
+	print("Loaded from save data")

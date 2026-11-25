@@ -2,6 +2,7 @@ extends Node
 
 const save_loc = "user://SaveFile.json"
 var contents_to_save: Dictionary = {
+	"Color" : "7fb8bb",
 	"Player Inventory" : {
 		"Weaon Slots" : {
 			0 : {

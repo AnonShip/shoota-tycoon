@@ -1,4 +1,4 @@
 class_name Item
 extends Node3D
 
-var type = ""
+var _type = ""

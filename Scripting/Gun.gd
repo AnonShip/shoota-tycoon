@@ -1,10 +1,8 @@
 class_name Gun
 extends "res://Scripting/Item.gd"
 
-var grip: MeshInstance3D = null
-var upper: MeshInstance3D = null
-var barrel: MeshInstance3D = null
-var chamber: MeshInstance3D = null
-
-func initialize():
-	type = "Gun"
+var _action: String = ""
+var _grip: MeshInstance3D = null
+var _upper: MeshInstance3D = null
+var _barrel: MeshInstance3D = null
+var _chamber: MeshInstance3D = null

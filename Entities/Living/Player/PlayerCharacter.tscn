@@ -20,26 +20,14 @@ resource_name = "Cast"
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("LowerArmLeft:rotation")
+tracks/0/path = NodePath("ShoulderLeft:rotation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.266667, 0.5),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [Vector3(0, 0, 0), Vector3(0, -0.785398, 0), Vector3(0, 0, 0)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("ShoulderLeft:rotation")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.500403, 1),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Vector3(-0.698132, 0.523599, 0), Vector3(0, 0, 0), Vector3(-0.698132, 0.523599, 0)]
+"values": [Vector3(-0.679212, 1.16203, -0.0588776), Vector3(0, 0, 0), Vector3(-0.679212, 1.16203, -0.0588776)]
 }
 
 [sub_resource type="Animation" id="Animation_7sdo4"]
@@ -47,26 +35,14 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("LowerArmLeft:rotation")
+tracks/0/path = NodePath("ShoulderLeft:rotation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0, 0, 0)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("ShoulderLeft:rotation")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(0, 0, 0)]
+"values": [Vector3(-0.679212, 1.16203, -0.0588776)]
 }
 
 [sub_resource type="Animation" id="Animation_x26xk"]
@@ -82,7 +58,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.49925, 1),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Vector3(-0.698132, 0.523599, 0), Vector3(-1.07338, 1.91986, 0), Vector3(-0.698132, 0.523599, 0)]
+"values": [Vector3(-0.679212, 1.16203, -0.0588776), Vector3(-1.07338, 1.91986, 0), Vector3(-0.679212, 1.16203, -0.0588776)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_x26xk"]
@@ -103,18 +79,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 shape = SubResource("CapsuleShape3D_4r4w5")
 
-[node name="CasterShoulder" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 1.55, 0)
-
 [node name="WristLeft" type="Node3D" parent="."]
 
 [node name="ShoulderLeft" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 1.55, 0)
+transform = Transform3D(0.430704, -0.552039, 0.713966, -0.0457843, 0.77672, 0.62818, -0.901331, -0.303248, 0.309262, -0.25, 1.55, 0)
 
 [node name="UpperArmLeft" type="MeshInstance3D" parent="ShoulderLeft"]
 transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, -0.25)
 mesh = SubResource("BoxMesh_4r4w5")
-skeleton = NodePath("../../CasterShoulder")
+skeleton = NodePath("")
 
 [node name="ElbowLeft" type="Node3D" parent="ShoulderLeft/UpperArmLeft"]
 transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, -0.25, 0)
@@ -125,7 +98,7 @@ update_rotation = false
 update_scale = false
 
 [node name="LowerArmLeft" type="Node3D" parent="."]
-transform = Transform3D(0.999931, 0, 0, 0, 1, 0, 0, 0, 0.999931, -0.537911, 1.17965, -0.17305)
+transform = Transform3D(0.999928, 0, 0, 0, 1, 0, 0, 0, 0.999928, -0.606983, 1.23591, -0.154631)
 
 [node name="Wrist" type="MeshInstance3D" parent="LowerArmLeft"]
 transform = Transform3D(1.91069e-15, 4.37114e-08, 1, 1, -4.37114e-08, 0, 4.37114e-08, 1, -4.37114e-08, 0, 0, -0.3)
@@ -139,7 +112,42 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.11, 0)
 mesh = SubResource("BoxMesh_x26xk")
 
-[node name="PCAnimationPlayer" type="AnimationPlayer" parent="."]
+[node name="ShoulderRight" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 1.55, 0)
+
+[node name="UpperArmRight" type="MeshInstance3D" parent="ShoulderRight"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, -0.25)
+mesh = SubResource("BoxMesh_4r4w5")
+skeleton = NodePath("")
+
+[node name="ElbowRight" type="Node3D" parent="ShoulderRight/UpperArmRight"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, -0.25, 0)
+
+[node name="ElbowLink" type="RemoteTransform3D" parent="ShoulderRight/UpperArmRight/ElbowRight"]
+remote_path = NodePath("../../../../LowerArmRight")
+update_rotation = false
+update_scale = false
+
+[node name="LowerArmRight" type="Node3D" parent="."]
+transform = Transform3D(0.999931, 0, 0, 0, 1, 0, 0, 0, 0.999931, 0.25, 1.55, -0.5)
+
+[node name="Wrist" type="MeshInstance3D" parent="LowerArmRight"]
+transform = Transform3D(1.91069e-15, 4.37114e-08, 1, 1, -4.37114e-08, 0, 4.37114e-08, 1, -4.37114e-08, 0, 0, -0.3)
+mesh = SubResource("BoxMesh_7sdo4")
+skeleton = NodePath("../../ShoulderLeft/UpperArmLeft/ElbowLeft")
+
+[node name="HandPivot" type="Node3D" parent="LowerArmRight/Wrist"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0)
+
+[node name="Hand" type="MeshInstance3D" parent="LowerArmRight/Wrist/HandPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.11, 0)
+mesh = SubResource("BoxMesh_x26xk")
+
+[node name="RightHandSlot" type="Node3D" parent="LowerArmRight/Wrist/HandPivot"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 2.11758e-22, 0, 1, 0, -0.1, 0)
+
+[node name="PCAnimationLeftArm" type="AnimationPlayer" parent="."]
 unique_name_in_owner = true
 libraries = {
 &"": SubResource("AnimationLibrary_x26xk")

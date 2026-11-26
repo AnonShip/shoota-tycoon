@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://bolrnpnqtk2je"]
+
+[ext_resource type="PackedScene" uid="uid://dqiy7yka681p3" path="res://Assets/GunParts/Grip/GripTester.glb" id="1_cqoke"]
+
+[node name="GripTester" type="Node3D"]
+
+[node name="GripTester" parent="." instance=ExtResource("1_cqoke")]

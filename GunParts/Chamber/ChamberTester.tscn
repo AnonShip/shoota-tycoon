@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://bihuoy8at5pft"]
+
+[ext_resource type="PackedScene" uid="uid://funjb2pl2v4m" path="res://Assets/GunParts/Chamber/ChamberTester.glb" id="1_x1cr6"]
+
+[node name="ChamberTester" type="Node3D"]
+
+[node name="ChamberTester" parent="." instance=ExtResource("1_x1cr6")]

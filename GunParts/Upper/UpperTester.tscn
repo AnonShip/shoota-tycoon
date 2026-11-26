@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://2oastva1shus"]
+
+[ext_resource type="PackedScene" uid="uid://bbgwph80cdag" path="res://Assets/GunParts/Upper/UpperTester.glb" id="1_fqsow"]
+
+[node name="Upper" type="Node3D"]
+
+[node name="UpperTester" parent="." instance=ExtResource("1_fqsow")]

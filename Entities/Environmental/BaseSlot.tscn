@@ -1,9 +1,13 @@
-[gd_scene load_steps=3 format=3 uid="uid://cnn1867bb6jat"]
+[gd_scene load_steps=4 format=3 uid="uid://cnn1867bb6jat"]
 
 [ext_resource type="Script" uid="uid://dvew2t28sfpyr" path="res://Scripting/BaseSlot.gd" id="1_uc2bu"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_uc2bu"]
 size = Vector3(1, 4, 2)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_uc2bu"]
+radius = 0.75
+height = 3.0
 
 [node name="BaseSlot" type="Node3D"]
 script = ExtResource("1_uc2bu")
@@ -14,3 +18,9 @@ mesh = SubResource("BoxMesh_uc2bu")
 
 [node name="WeaponSlot" type="Node3D" parent="."]
 transform = Transform3D(1.91069e-15, 4.37114e-08, 1, 1, -4.37114e-08, 0, 4.37114e-08, 1, -4.37114e-08, 0.5, 1.5, 0)
+
+[node name="InteractZone" type="Area3D" parent="."]
+
+[node name="InteractCollision" type="CollisionShape3D" parent="InteractZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 2, 0)
+shape = SubResource("CapsuleShape3D_uc2bu")

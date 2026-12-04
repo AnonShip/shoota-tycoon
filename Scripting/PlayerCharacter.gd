@@ -5,15 +5,11 @@ const gravity = 9.8
 const sensitivity = 0.005
 
 var hitPoint: Vector3 = Vector3.ZERO
-var primaryEquipSlots: Dictionary
+var primaryEquipSlots = {0:{},1:{},2:{}}
 var currentPrimarySlot: int = 0
 
 func _ready():
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
-	primaryEquipSlots[0] = Item.new()
-	primaryEquipSlots[0]._type = "Empty"
-	primaryEquipSlots[1] = Gun.new()
-	primaryEquipSlots[2] = Gun.new()
 	equipItem(0)
 
 func _unhandled_input(event):
@@ -48,13 +44,22 @@ func _physics_process(_delta: float) -> void:
 		%LeftArm.play("Cast")
 	if Input.is_action_just_pressed("EquipEmpty"):
 		if currentPrimarySlot != 0:
-			equipItem(0)
+			swapItem(0)
 	if Input.is_action_just_pressed("Equip1"):
 		if currentPrimarySlot != 1:
-			equipItem(1)
+			swapItem(1)
 	if Input.is_action_just_pressed("Equip2"):
 		if currentPrimarySlot != 2:
-			equipItem(2)
+			swapItem(2)
+	if Input.is_action_just_pressed("Interact"):
+		%CrosshairTargetRay.force_raycast_update()
+		if %CrosshairTargetRay.is_colliding():
+			var collider = %CrosshairTargetRay.get_collider()
+			if collider.has_method("interact"):
+				collider.interact()
+			elif collider.get_parent().has_method("swap"):
+				collider.get_parent().swap(currentPrimarySlot)
+				equipItem(currentPrimarySlot)
 
 func fireRaycast():
 	# Force an immediate update if the camera moved this frame
@@ -68,10 +73,21 @@ func takeDamage(shotDamage: int, colliderHit: CollisionShape3D):
 	pass
 
 func equipItem(index: int):
-	if currentPrimarySlot != index:
-		for child in %RightHandSlot.get_children():
-			child.queue_free()
-		if primaryEquipSlots[index] is Gun:
+	if index == 0:
+		clearRightHand()
+		currentPrimarySlot = index
+	elif !SaveLoad.SaveData["Player Inventory"]["Weapon Slots"][index].is_empty():
+		clearRightHand()
+		if SaveLoad.SaveData["Player Inventory"]["Weapon Slots"][index]["Item Type"] == "Gun":
+			primaryEquipSlots[index] = Gun.new()
 			for part in primaryEquipSlots[index].loadGun(SaveLoad.SaveData["Player Inventory"]["Weapon Slots"][index]):
 				%RightHandSlot.add_child(part)
 		currentPrimarySlot = index
+
+func swapItem(index: int):
+	if currentPrimarySlot != index:
+		equipItem(index)
+
+func clearRightHand():
+	for child in %RightHandSlot.get_children():
+		child.queue_free()

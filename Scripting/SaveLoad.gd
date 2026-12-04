@@ -6,20 +6,8 @@ var SaveData: Dictionary = {
 	"Player Inventory" : {
 		"Weapon Slots" : {
 			1 : {
-				"Item Type": "Gun",
-				"Grip" : "GripTester",
-				"Upper" : "UpperTester",
-				"Chamber" : "ChamberTester",
-				"Barrel" : "BarrelTesterLong",
-				"Shot Capacity" : 1
 			},
 			2 : {
-				"Item Type": "Gun",
-				"Grip" : "GripTester",
-				"Upper" : "UpperTester",
-				"Chamber" : "ChamberTester",
-				"Barrel" : "BarrelTester",
-				"Shot Capacity" : 1
 			}
 		}
 	},
@@ -40,8 +28,8 @@ func _save():
 	var json_string = JSON.stringify(SaveData, "\t")
 	file.store_string(json_string)
 	file.close()
-	print("saved")
 
 func _load():
-	SaveData = JSON.parse_string(FileAccess.get_file_as_string(save_loc))
-	print("Loaded from save data")
+	if FileAccess.file_exists(save_loc):
+		SaveData = JSON.parse_string(FileAccess.get_file_as_string(save_loc))
+	else: _save()

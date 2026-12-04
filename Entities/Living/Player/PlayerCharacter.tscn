@@ -220,7 +220,8 @@ transform = Transform3D(0.766044, 0.642788, 0, -0.642788, 0.766044, 0, 0, 0, 1, 
 
 [node name="CrosshairTargetRay" type="RayCast3D" parent="UpperPivot/PlayerCam"]
 unique_name_in_owner = true
-target_position = Vector3(0, 0, 10000)
+target_position = Vector3(0, 0, -10000)
+collide_with_areas = true
 
 [node name="GroundCollider" type="CollisionShape3D" parent="."]
 unique_name_in_owner = true

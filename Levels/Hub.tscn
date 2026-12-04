@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://58j2u8ro1eij"]
+[gd_scene load_steps=11 format=3 uid="uid://58j2u8ro1eij"]
 
 [ext_resource type="Script" uid="uid://b1krmew0aeisj" path="res://Scripting/hub.gd" id="1_gvx88"]
 
@@ -28,49 +28,6 @@ size = Vector2(20, 30)
 
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_fld2r"]
 data = PackedVector3Array(10, 0, 15, -10, 0, 15, 10, 0, -15, -10, 0, 15, -10, 0, -15, 10, 0, -15)
-
-[sub_resource type="PrismMesh" id="PrismMesh_gvx88"]
-size = Vector3(1, 5.28, 1)
-
-[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_j3k3v"]
-data = PackedVector3Array(0, 2.64, 0.5, 0.5, -2.64, 0.5, -0.5, -2.64, 0.5, 0, 2.64, -0.5, -0.5, -2.64, -0.5, 0.5, -2.64, -0.5, 0, 2.64, 0.5, 0, 2.64, -0.5, 0.5, -2.64, 0.5, 0, 2.64, -0.5, 0.5, -2.64, -0.5, 0.5, -2.64, 0.5, 0, 2.64, -0.5, 0, 2.64, 0.5, -0.5, -2.64, -0.5, 0, 2.64, 0.5, -0.5, -2.64, 0.5, -0.5, -2.64, -0.5, -0.5, -2.64, 0.5, 0.5, -2.64, 0.5, -0.5, -2.64, -0.5, 0.5, -2.64, 0.5, 0.5, -2.64, -0.5, -0.5, -2.64, -0.5)
-
-[sub_resource type="Animation" id="Animation_gvx88"]
-resource_name = "MovingPiece"
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("MeshInstance3D:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5, 1),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [Vector3(-5.45031, 2.03783, -8.37349), Vector3(0.0328836, 2.03783, -8.37349), Vector3(1.24239, 2.03783, -8.37349)]
-}
-
-[sub_resource type="Animation" id="Animation_c2pbl"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("MeshInstance3D:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(-5.45031, 2.03783, -8.37349)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_0pegt"]
-_data = {
-&"MovingPiece": SubResource("Animation_gvx88"),
-&"RESET": SubResource("Animation_c2pbl")
-}
 
 [node name="Hub" type="Node3D" groups=["maps"]]
 script = ExtResource("1_gvx88")
@@ -139,17 +96,5 @@ skeleton = NodePath("../..")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Structural/Ceiling/StaticBody3D"]
 shape = SubResource("ConcavePolygonShape3D_fld2r")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.45031, 2.03783, -8.37349)
-mesh = SubResource("PrismMesh_gvx88")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D"]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D"]
-shape = SubResource("ConcavePolygonShape3D_j3k3v")
-
-[node name="MovingWorldParts" type="AnimationPlayer" parent="."]
-unique_name_in_owner = true
-libraries = {
-&"": SubResource("AnimationLibrary_0pegt")
-}
+[node name="BaseSlot0" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 8)

@@ -1,41 +1,47 @@
 extends Node
 
 const save_loc = "user://SaveFile.json"
-var contents_to_save: Dictionary = {
+var SaveData: Dictionary = {
 	"Color" : "7fb8bb",
 	"Player Inventory" : {
-		"Weaon Slots" : {
-			0 : {
-				"Grip" : "GripName",
-				"Chamber" : "ChamberName",
-				"Barrel" : "BarrelName",
+		"Weapon Slots" : {
+			1 : {
+				"Item Type": "Gun",
+				"Grip" : "GripTester",
+				"Upper" : "UpperTester",
+				"Chamber" : "ChamberTester",
+				"Barrel" : "BarrelTesterLong",
+				"Shot Capacity" : 1
+			},
+			2 : {
+				"Item Type": "Gun",
+				"Grip" : "GripTester",
+				"Upper" : "UpperTester",
+				"Chamber" : "ChamberTester",
+				"Barrel" : "BarrelTester",
 				"Shot Capacity" : 1
 			}
 		}
 	},
 	"Stash Inventory" : {
-		"Weapon Slots" : {
-			0 : {
-				"Grip" : "GripName",
-				"Chamber" : "ChamberName",
-				"Barrel" : "BarrelName",
-				"Shot Capacity" : 1
-			}
+		0 : {
+			"Item Type": "Gun",
+			"Grip" : "GripTester",
+			"Upper" : "UpperTester",
+			"Chamber" : "ChamberTester",
+			"Barrel" : "BarrelTester",
+			"Shot Capacity" : 1
 		}
 	}
 }
 
 func _save():
 	var file = FileAccess.open(save_loc, FileAccess.WRITE)
-	file.store_var(contents_to_save.duplicate())
+	var json_string = JSON.stringify(SaveData, "\t")
+	file.store_string(json_string)
 	file.close()
 	print("saved")
 
 func _load():
-	var file = FileAccess.open(save_loc, FileAccess.READ)
-	var data = file.get_var()
-	file.close()
-	
-	var save_data = data.duplicate()
-	contents_to_save = save_data
+	SaveData = JSON.parse_string(FileAccess.get_file_as_string(save_loc))
 	print("Loaded from save data")

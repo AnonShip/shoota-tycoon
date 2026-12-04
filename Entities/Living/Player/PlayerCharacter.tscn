@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://cqmoye24tgrtb"]
+[gd_scene load_steps=14 format=3 uid="uid://cqmoye24tgrtb"]
 
 [ext_resource type="Script" uid="uid://ddkptjenr5gmx" path="res://Scripting/PlayerCharacter.gd" id="1_4r4w5"]
 
@@ -6,21 +6,12 @@
 radius = 0.25
 height = 1.5
 
-[sub_resource type="BoxMesh" id="BoxMesh_4r4w5"]
-size = Vector3(0.1, 0.5, 0.1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_7sdo4"]
-size = Vector3(0.1, 0.6, 0.1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_x26xk"]
-size = Vector3(0.2, 0.2, 0.2)
-
 [sub_resource type="Animation" id="Animation_4r4w5"]
 resource_name = "Cast"
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("ShoulderLeft:rotation")
+tracks/0/path = NodePath("UpperPivot/PlayerCam/ShoulderLeft:rotation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -35,7 +26,7 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("ShoulderLeft:rotation")
+tracks/0/path = NodePath("UpperPivot/PlayerCam/ShoulderLeft:rotation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -51,7 +42,7 @@ loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("ShoulderLeft:rotation")
+tracks/0/path = NodePath("UpperPivot/PlayerCam/ShoulderLeft:rotation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -73,7 +64,7 @@ resource_name = "HipfireIdle"
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("ShoulderRight:rotation")
+tracks/0/path = NodePath("UpperPivot/PlayerCam/ShoulderRight:rotation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -88,7 +79,7 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("ShoulderRight:rotation")
+tracks/0/path = NodePath("UpperPivot/PlayerCam/ShoulderRight:rotation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -100,7 +91,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("LowerArmRight:rotation")
+tracks/1/path = NodePath("UpperPivot/PlayerCam/LowerArmRight:rotation")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -116,89 +107,25 @@ _data = {
 &"RESET": SubResource("Animation_apnvo")
 }
 
+[sub_resource type="BoxMesh" id="BoxMesh_4r4w5"]
+size = Vector3(0.1, 0.5, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7sdo4"]
+size = Vector3(0.1, 0.6, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x26xk"]
+size = Vector3(0.2, 0.2, 0.2)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_7sdo4"]
+radius = 0.25
+height = 0.75
+
 [node name="PlayerCharacter" type="CharacterBody3D"]
 script = ExtResource("1_4r4w5")
 
-[node name="PlayerCam" type="Camera3D" parent="."]
-unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
-
-[node name="CrosshairTargetRay" type="RayCast3D" parent="PlayerCam"]
-unique_name_in_owner = true
-target_position = Vector3(0, 0, -100)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="BodyCollision" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 shape = SubResource("CapsuleShape3D_4r4w5")
-
-[node name="WristLeft" type="Node3D" parent="."]
-
-[node name="ShoulderLeft" type="Node3D" parent="."]
-transform = Transform3D(0.430708, -0.552038, 0.713965, -0.0457843, 0.77672, 0.62818, -0.901329, -0.30325, 0.309265, -0.25, 1.55, 0)
-
-[node name="UpperArmLeft" type="MeshInstance3D" parent="ShoulderLeft"]
-transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, -0.25)
-mesh = SubResource("BoxMesh_4r4w5")
-skeleton = NodePath("")
-
-[node name="ElbowLeft" type="Node3D" parent="ShoulderLeft/UpperArmLeft"]
-transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, -0.25, 0)
-
-[node name="ElbowLink" type="RemoteTransform3D" parent="ShoulderLeft/UpperArmLeft/ElbowLeft"]
-remote_path = NodePath("../../../../LowerArmLeft")
-update_rotation = false
-update_scale = false
-
-[node name="LowerArmLeft" type="Node3D" parent="."]
-transform = Transform3D(0.999928, 0, 0, 0, 1, 0, 0, 0, 0.999928, -0.606982, 1.23591, -0.154632)
-
-[node name="Wrist" type="MeshInstance3D" parent="LowerArmLeft"]
-transform = Transform3D(1.91069e-15, 4.37114e-08, 1, 1, -4.37114e-08, 0, 4.37114e-08, 1, -4.37114e-08, 0, 0, -0.3)
-mesh = SubResource("BoxMesh_7sdo4")
-skeleton = NodePath("../../ShoulderLeft/UpperArmLeft/ElbowLeft")
-
-[node name="HandPivot" type="Node3D" parent="LowerArmLeft/Wrist"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0)
-
-[node name="Hand" type="MeshInstance3D" parent="LowerArmLeft/Wrist/HandPivot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.11, 0)
-mesh = SubResource("BoxMesh_x26xk")
-
-[node name="ShoulderRight" type="Node3D" parent="."]
-transform = Transform3D(0.430628, 0.551748, -0.714236, 0.0461548, 0.776873, 0.627963, 0.901349, -0.303384, 0.309078, 0.25, 1.55, 0)
-
-[node name="UpperArmRight" type="MeshInstance3D" parent="ShoulderRight"]
-transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, -0.25)
-mesh = SubResource("BoxMesh_4r4w5")
-skeleton = NodePath("")
-
-[node name="ElbowRight" type="Node3D" parent="ShoulderRight/UpperArmRight"]
-transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, -0.25, 0)
-
-[node name="ElbowLink" type="RemoteTransform3D" parent="ShoulderRight/UpperArmRight/ElbowRight"]
-remote_path = NodePath("../../../../LowerArmRight")
-update_rotation = false
-update_scale = false
-
-[node name="LowerArmRight" type="Node3D" parent="."]
-unique_name_in_owner = true
-transform = Transform3D(0.999928, 0, 0, 0, 0.999997, 0, 0, 0, 0.99993, 0.607118, 1.23602, -0.154539)
-
-[node name="Wrist" type="MeshInstance3D" parent="LowerArmRight"]
-transform = Transform3D(1.91069e-15, 4.37114e-08, 1, 1, -4.37114e-08, 0, 4.37114e-08, 1, -4.37114e-08, 0, 0, -0.3)
-mesh = SubResource("BoxMesh_7sdo4")
-skeleton = NodePath("../../ShoulderLeft/UpperArmLeft/ElbowLeft")
-
-[node name="HandPivot" type="Node3D" parent="LowerArmRight/Wrist"]
-transform = Transform3D(0.642788, 0.766044, 0, -0.766044, 0.642788, 0, 0, 0, 1, 0, -0.3, 5.96046e-08)
-
-[node name="Hand" type="MeshInstance3D" parent="LowerArmRight/Wrist/HandPivot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.11, 0)
-mesh = SubResource("BoxMesh_x26xk")
-
-[node name="RightHandSlot" type="Node3D" parent="LowerArmRight/Wrist/HandPivot"]
-unique_name_in_owner = true
-transform = Transform3D(0.766044, 0.642788, 0, -0.642788, 0.766044, 0, 0, 0, 1, 0, -0.1, 0)
 
 [node name="LeftArm" type="AnimationPlayer" parent="."]
 unique_name_in_owner = true
@@ -211,3 +138,91 @@ unique_name_in_owner = true
 libraries = {
 &"": SubResource("AnimationLibrary_aulml")
 }
+
+[node name="BottomCollision" type="Node3D" parent="."]
+
+[node name="UpperPivot" type="Node3D" parent="."]
+unique_name_in_owner = true
+
+[node name="PlayerCam" type="Camera3D" parent="UpperPivot"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+
+[node name="WristLeft" type="Node3D" parent="UpperPivot/PlayerCam"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.8, 0)
+
+[node name="ShoulderLeft" type="Node3D" parent="UpperPivot/PlayerCam"]
+transform = Transform3D(0.430708, -0.552038, 0.713965, -0.0457843, 0.77672, 0.62818, -0.901329, -0.30325, 0.309265, -0.25, -0.25, 0)
+
+[node name="UpperArmLeft" type="MeshInstance3D" parent="UpperPivot/PlayerCam/ShoulderLeft"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, -0.25)
+mesh = SubResource("BoxMesh_4r4w5")
+skeleton = NodePath("")
+
+[node name="ElbowLeft" type="Node3D" parent="UpperPivot/PlayerCam/ShoulderLeft/UpperArmLeft"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, -0.25, 0)
+
+[node name="ElbowLink" type="RemoteTransform3D" parent="UpperPivot/PlayerCam/ShoulderLeft/UpperArmLeft/ElbowLeft"]
+remote_path = NodePath("../../../../LowerArmLeft")
+update_rotation = false
+update_scale = false
+
+[node name="LowerArmLeft" type="Node3D" parent="UpperPivot/PlayerCam"]
+transform = Transform3D(0.999928, 0, 0, 0, 1, 0, 0, 0, 0.999928, -0.606982, -0.56409, -0.154633)
+
+[node name="Wrist" type="MeshInstance3D" parent="UpperPivot/PlayerCam/LowerArmLeft"]
+transform = Transform3D(1.91069e-15, 4.37114e-08, 1, 1, -4.37114e-08, 0, 4.37114e-08, 1, -4.37114e-08, 0, 0, -0.3)
+mesh = SubResource("BoxMesh_7sdo4")
+skeleton = NodePath("../../ShoulderLeft/UpperArmLeft/ElbowLeft")
+
+[node name="HandPivot" type="Node3D" parent="UpperPivot/PlayerCam/LowerArmLeft/Wrist"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0)
+
+[node name="Hand" type="MeshInstance3D" parent="UpperPivot/PlayerCam/LowerArmLeft/Wrist/HandPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.11, 0)
+mesh = SubResource("BoxMesh_x26xk")
+
+[node name="ShoulderRight" type="Node3D" parent="UpperPivot/PlayerCam"]
+transform = Transform3D(0.430628, 0.551748, -0.714236, 0.0461548, 0.776873, 0.627963, 0.901349, -0.303383, 0.309077, 0.25, -0.25, 0)
+
+[node name="UpperArmRight" type="MeshInstance3D" parent="UpperPivot/PlayerCam/ShoulderRight"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, -0.25)
+mesh = SubResource("BoxMesh_4r4w5")
+skeleton = NodePath("")
+
+[node name="ElbowRight" type="Node3D" parent="UpperPivot/PlayerCam/ShoulderRight/UpperArmRight"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, -0.25, 0)
+
+[node name="ElbowLink" type="RemoteTransform3D" parent="UpperPivot/PlayerCam/ShoulderRight/UpperArmRight/ElbowRight"]
+remote_path = NodePath("../../../../LowerArmRight")
+update_rotation = false
+update_scale = false
+
+[node name="LowerArmRight" type="Node3D" parent="UpperPivot/PlayerCam"]
+unique_name_in_owner = true
+transform = Transform3D(0.999928, 0, 0, 0, 0.999997, 0, 0, 0, 0.99993, 0.607118, -0.563981, -0.154539)
+
+[node name="Wrist" type="MeshInstance3D" parent="UpperPivot/PlayerCam/LowerArmRight"]
+transform = Transform3D(1.91069e-15, 4.37114e-08, 1, 1, -4.37114e-08, 0, 4.37114e-08, 1, -4.37114e-08, 0, 0, -0.3)
+mesh = SubResource("BoxMesh_7sdo4")
+skeleton = NodePath("../../ShoulderLeft/UpperArmLeft/ElbowLeft")
+
+[node name="HandPivot" type="Node3D" parent="UpperPivot/PlayerCam/LowerArmRight/Wrist"]
+transform = Transform3D(0.642788, 0.766044, 0, -0.766044, 0.642788, 0, 0, 0, 1, 0, -0.3, 5.96046e-08)
+
+[node name="Hand" type="MeshInstance3D" parent="UpperPivot/PlayerCam/LowerArmRight/Wrist/HandPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.11, 0)
+mesh = SubResource("BoxMesh_x26xk")
+
+[node name="RightHandSlot" type="Node3D" parent="UpperPivot/PlayerCam/LowerArmRight/Wrist/HandPivot"]
+unique_name_in_owner = true
+transform = Transform3D(0.766044, 0.642788, 0, -0.642788, 0.766044, 0, 0, 0, 1, 0, -0.1, 0)
+
+[node name="CrosshairTargetRay" type="RayCast3D" parent="UpperPivot/PlayerCam"]
+unique_name_in_owner = true
+target_position = Vector3(0, 0, 10000)
+
+[node name="GroundCollider" type="CollisionShape3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.375, 0)
+shape = SubResource("CapsuleShape3D_7sdo4")

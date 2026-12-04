@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://itwjbya13itq"]
+
+[ext_resource type="PackedScene" uid="uid://ddtxbb3clqn7k" path="res://Assets/GunParts/Barrel/BarrelTesterLong.glb" id="1_usgns"]
+
+[node name="BarrelTesterLong" type="Node3D"]
+
+[node name="BarrelTesterLong" parent="." instance=ExtResource("1_usgns")]

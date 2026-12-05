@@ -3,24 +3,30 @@ extends Node
 const save_loc = "user://SaveFile.json"
 var SaveData: Dictionary = {
 	"Color" : "7fb8bb",
-	"Player Inventory" : {
-		"Weapon Slots" : {
+	"Weapon Slots" : {
 			1 : {
 			},
 			2 : {
 			}
+		},
+	"Ammo" : ["Empty"],
+	"Stash Slots" : {
+		0 : {
+			"Parts" : {
+				"Item Type": "Gun",
+				"Grip" : "GripTester",
+				"Upper" : "UpperTester",
+				"Barrel" : "BarrelTester",
+			},
+			"Type" : "Gun",
+			"Action" : "Break",
+			"Shot Capacity" : 1,
+			"Loaded Capacity" : 100,
+			"Chambered" : true,
+			"Ammo" : "AmmoTester"
 		}
 	},
-	"Stash Inventory" : {
-		0 : {
-			"Item Type": "Gun",
-			"Grip" : "GripTester",
-			"Upper" : "UpperTester",
-			"Chamber" : "ChamberTester",
-			"Barrel" : "BarrelTester",
-			"Shot Capacity" : 1
-		}
-	}
+	"Stash Ammo": [0,0,0]
 }
 
 func Save():
@@ -33,14 +39,14 @@ func Load():
 	if FileAccess.file_exists(save_loc):
 		SaveData = JSON.parse_string(FileAccess.get_file_as_string(save_loc))
 	var reInt = {}
-	for key in SaveData["Player Inventory"]["Weapon Slots"]:
-		reInt[int(key)] = SaveData["Player Inventory"]["Weapon Slots"][key]
+	for key in SaveData["Weapon Slots"]:
+		reInt[int(key)] = SaveData["Weapon Slots"][key]
 	for key in reInt:
-		SaveData["Player Inventory"]["Weapon Slots"][key] = reInt[key]
-		SaveData["Player Inventory"]["Weapon Slots"].erase(str(key))
+		SaveData["Weapon Slots"][key] = reInt[key]
+		SaveData["Weapon Slots"].erase(str(key))
 	reInt = {}
-	for key in SaveData["Stash Inventory"]:
-		reInt[int(key)] = SaveData["Stash Inventory"][key]
+	for key in SaveData["Stash Slots"]:
+		reInt[int(key)] = SaveData["Stash Slots"][key]
 	for key in reInt:
-		SaveData["Stash Inventory"][key] = reInt[key]
-		SaveData["Stash Inventory"].erase(str(key))
+		SaveData["Stash Slots"][key] = reInt[key]
+		SaveData["Stash Slots"].erase(str(key))

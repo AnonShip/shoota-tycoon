@@ -3,5 +3,6 @@
 [ext_resource type="PackedScene" uid="uid://funjb2pl2v4m" path="res://Assets/GunParts/Chamber/ChamberTester.glb" id="1_x1cr6"]
 
 [node name="ChamberTester" type="Node3D"]
+metadata/Charge = 0
 
 [node name="ChamberTester" parent="." instance=ExtResource("1_x1cr6")]

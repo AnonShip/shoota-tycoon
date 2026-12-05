@@ -1,6 +1,7 @@
-[gd_scene load_steps=14 format=3 uid="uid://cqmoye24tgrtb"]
+[gd_scene load_steps=18 format=3 uid="uid://cqmoye24tgrtb"]
 
 [ext_resource type="Script" uid="uid://ddkptjenr5gmx" path="res://Scripting/PlayerCharacter.gd" id="1_4r4w5"]
+[ext_resource type="AudioStream" uid="uid://clqgrqk7tmrye" path="res://Assets/Sounds/Shot.wav" id="2_7sdo4"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_4r4w5"]
 radius = 0.25
@@ -15,10 +16,30 @@ tracks/0/path = NodePath("UpperPivot/PlayerCam/ShoulderLeft:rotation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.500403, 1),
+"times": PackedFloat32Array(0, 0.5, 1),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [Vector3(-0.679212, 1.16203, -0.0588776), Vector3(0, 0, 0), Vector3(-0.679212, 1.16203, -0.0588776)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"values": [{
+"args": [],
+"method": &"pullAmmo"
+}, {
+"args": [],
+"method": &"chargeAmmo"
+}, {
+"args": [],
+"method": &"returnAmmo"
+}]
 }
 
 [sub_resource type="Animation" id="Animation_7sdo4"]
@@ -59,6 +80,39 @@ _data = {
 &"Walk": SubResource("Animation_x26xk")
 }
 
+[sub_resource type="Animation" id="Animation_bir1e"]
+resource_name = "ChamberGunBreakShort"
+length = 0.2
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"loadGun"
+}, {
+"args": [],
+"method": &"chamberGun"
+}]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("UpperPivot/PlayerCam/LowerArmRight:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.785398, 0, 0), Vector3(0, 0, 0)]
+}
+
 [sub_resource type="Animation" id="Animation_wp0ps"]
 resource_name = "HipfireIdle"
 tracks/0/type = "value"
@@ -72,6 +126,51 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector3(-0.678933, -1.16239, 0.0593412)]
+}
+
+[sub_resource type="Animation" id="Animation_aulml"]
+resource_name = "PrimaryGunBreakShort"
+length = 0.7
+tracks/0/type = "audio"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AudioStreamPlayer3D")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("2_7sdo4")
+}],
+"times": PackedFloat32Array(0)
+}
+tracks/0/use_blend = true
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("UpperPivot/PlayerCam/LowerArmRight:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.0247596, 0.303239),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0.694851, 0, 0), Vector3(0, 0, 0)]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"fireGun"
+}]
 }
 
 [sub_resource type="Animation" id="Animation_apnvo"]
@@ -101,10 +200,57 @@ tracks/1/keys = {
 "values": [Vector3(0, 0, 0)]
 }
 
+[sub_resource type="Animation" id="Animation_wt8dw"]
+resource_name = "ReloadGunBreakShort"
+length = 0.4
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.2),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"unloadGun"
+}]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.4),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"chamberStart"
+}]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("UpperPivot/PlayerCam/LowerArmRight:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, -0.785398), Vector3(0, 0, 0)]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_aulml"]
 _data = {
+&"ChamberGunBreakShort": SubResource("Animation_bir1e"),
 &"HipfireIdle": SubResource("Animation_wp0ps"),
-&"RESET": SubResource("Animation_apnvo")
+&"PrimaryGunBreakShort": SubResource("Animation_aulml"),
+&"RESET": SubResource("Animation_apnvo"),
+&"ReloadGunBreakShort": SubResource("Animation_wt8dw")
 }
 
 [sub_resource type="BoxMesh" id="BoxMesh_4r4w5"]
@@ -169,7 +315,7 @@ update_rotation = false
 update_scale = false
 
 [node name="LowerArmLeft" type="Node3D" parent="UpperPivot/PlayerCam"]
-transform = Transform3D(0.999928, 0, 0, 0, 1, 0, 0, 0, 0.999928, -0.606982, -0.56409, -0.154633)
+transform = Transform3D(0.999928, 0, 0, 0, 1, 0, 0, 0, 0.999928, -0.251808, -0.251056, -0.499996)
 
 [node name="Wrist" type="MeshInstance3D" parent="UpperPivot/PlayerCam/LowerArmLeft"]
 transform = Transform3D(1.91069e-15, 4.37114e-08, 1, 1, -4.37114e-08, 0, 4.37114e-08, 1, -4.37114e-08, 0, 0, -0.3)
@@ -182,6 +328,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0)
 [node name="Hand" type="MeshInstance3D" parent="UpperPivot/PlayerCam/LowerArmLeft/Wrist/HandPivot"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.11, 0)
 mesh = SubResource("BoxMesh_x26xk")
+
+[node name="LeftHandSlot" type="Node3D" parent="UpperPivot/PlayerCam/LowerArmLeft/Wrist/HandPivot"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
 
 [node name="ShoulderRight" type="Node3D" parent="UpperPivot/PlayerCam"]
 transform = Transform3D(0.430628, 0.551748, -0.714236, 0.0461548, 0.776873, 0.627963, 0.901349, -0.303383, 0.309077, 0.25, -0.25, 0)
@@ -228,3 +378,5 @@ collide_with_areas = true
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.375, 0)
 shape = SubResource("CapsuleShape3D_7sdo4")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="."]

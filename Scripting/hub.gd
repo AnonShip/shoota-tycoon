@@ -5,7 +5,7 @@ var BaseSlotLoader = preload("res://Entities/Environmental/BaseSlot.tscn")
 
 func _ready():
 	var baseSloti = 0
-	for StashSlot in SaveLoad.SaveData["Stash Inventory"]:
+	for StashSlot in SaveLoad.SaveData["Stash Slots"]:
 		var slot = BaseSlotLoader.instantiate()
 		slot.SlotNumber = baseSloti
 		get_node("BaseSlot"+str(baseSloti)).add_child(slot)

@@ -55,11 +55,14 @@ func _physics_process(_delta: float) -> void:
 	move_and_slide()
 	if !inMenu:
 		if Input.is_action_just_pressed("Primary"):
-			if primaryEquipSlots[currentPrimarySlot] is Gun:
-				%RightArm.play("Primary"+primaryEquipSlots[currentPrimarySlot].type+primaryEquipSlots[currentPrimarySlot].action)
-				fireRaycast()
+			if primaryEquipSlots[currentPrimarySlot] is Gun and int(SaveLoad.SaveData["Weapon Slots"][currentPrimarySlot]["Loaded Capacity"]) >= (100.0/int(SaveLoad.SaveData["Weapon Slots"][currentPrimarySlot]["Shot Capacity"])) and SaveLoad.SaveData["Weapon Slots"][currentPrimarySlot]["Chambered"]:
+				%RightArm.play("Primary"+rightHandAnimTarget())
 		if Input.is_action_just_pressed("CasterE"):
 			%LeftArm.play("Cast")
+		if Input.is_action_just_pressed("Reload"):
+			if primaryEquipSlots[currentPrimarySlot] is Gun:
+				if SaveLoad.SaveData["Weapon Slots"][currentPrimarySlot]["Loaded Capacity"] != "100":
+					%RightArm.play("Reload"+rightHandAnimTarget())
 		if Input.is_action_just_pressed("EquipEmpty"):
 			if currentPrimarySlot != 0:
 				swapItem(0)
@@ -79,35 +82,86 @@ func _physics_process(_delta: float) -> void:
 					var newSlot = collider.get_parent().swap(currentPrimarySlot)
 					equipItem(newSlot)
 
-func fireRaycast():
-	# Force an immediate update if the camera moved this frame
+func equipItem(index: int):
+	clearRightHand()
+	currentPrimarySlot = index
+	if index != 0 and !SaveLoad.SaveData["Weapon Slots"][index].is_empty():
+		if SaveLoad.SaveData["Weapon Slots"][index]["Type"] == "Gun":
+			primaryEquipSlots[index] = Gun.new()
+			for part in primaryEquipSlots[index].generateGun(SaveLoad.SaveData["Weapon Slots"][index]):
+				%RightHandSlot.add_child(part)
+				primaryEquipSlots[index]
+
+func swapItem(index: int):
+	if currentPrimarySlot != index:
+		if index == 0:
+			equipItem(index)
+		elif !SaveLoad.SaveData["Weapon Slots"][index].is_empty():
+			equipItem(index)
+
+func fireGun():
+	var mathHolder = int(SaveLoad.SaveData["Weapon Slots"][currentPrimarySlot]["Loaded Capacity"]) - (100/int(SaveLoad.SaveData["Weapon Slots"][currentPrimarySlot]["Shot Capacity"]))
+	SaveLoad.SaveData["Weapon Slots"][currentPrimarySlot]["Loaded Capacity"] = str(mathHolder)
 	%CrosshairTargetRay.force_raycast_update()
 	if %CrosshairTargetRay.is_colliding():
 		var collider = %CrosshairTargetRay.get_collider()
 		if collider.has_method("takeDamage"):
 			collider.takeDamage(primaryEquipSlots[currentPrimarySlot]._shotDamage, collider)
 
-func takeDamage(shotDamage: int, colliderHit: CollisionShape3D):
-	pass
+func unloadGun():
+	if SaveLoad.SaveData["Weapon Slots"][currentPrimarySlot]["Loaded Capacity"] != "Empty":
+		SaveLoad.SaveData["Ammo"].append(SaveLoad.SaveData["Weapon Slots"][currentPrimarySlot]["Loaded Capacity"])
+		SaveLoad.SaveData["Weapon Slots"][currentPrimarySlot]["Loaded Capacity"] = "Empty"
+	for child in primaryEquipSlots[currentPrimarySlot].ammo.get_children():
+		child.queue_free()
+	SaveLoad.SaveData["Weapon Slots"]["Chambered"] = false
 
-func equipItem(index: int):
-	clearRightHand()
-	if index == 0:
-		currentPrimarySlot = index
-	elif !SaveLoad.SaveData["Player Inventory"]["Weapon Slots"][index].is_empty():
-		if SaveLoad.SaveData["Player Inventory"]["Weapon Slots"][index]["Item Type"] == "Gun":
-			primaryEquipSlots[index] = Gun.new()
-			for part in primaryEquipSlots[index].loadGun(SaveLoad.SaveData["Player Inventory"]["Weapon Slots"][index]):
-				%RightHandSlot.add_child(part)
-	currentPrimarySlot = index
+func loadGun():
+	SaveLoad.SaveData["Weapon Slots"][currentPrimarySlot]["Loaded Capacity"] = SaveLoad.SaveData["Ammo"].pop_front()
+	primaryEquipSlots[currentPrimarySlot].ammo = primaryEquipSlots[currentPrimarySlot].loadAsset("Ammo","AmmoTester",true)
+	primaryEquipSlots[currentPrimarySlot].ammo.position = Vector3.ZERO
+	%RightHandSlot.add_child(primaryEquipSlots[currentPrimarySlot].ammo)
 
-func swapItem(index: int):
-	if currentPrimarySlot != index:
-		if index == 0:
-			equipItem(index)
-		elif !SaveLoad.SaveData["Player Inventory"]["Weapon Slots"][index].is_empty():
-			equipItem(index)
+func chamberStart():
+	%RightArm.stop()
+	for ammo in SaveLoad.SaveData["Ammo"]:
+		if int(ammo) > 0:
+			%RightArm.play("Chamber" + rightHandAnimTarget())
+
+func chamberGun():
+	SaveLoad.SaveData["Weapon Slots"][currentPrimarySlot]["Chambered"] = true
 
 func clearRightHand():
 	for child in %RightHandSlot.get_children():
 		child.queue_free()
+
+func rightHandAnimTarget() -> String:
+	var result = primaryEquipSlots[currentPrimarySlot].type+primaryEquipSlots[currentPrimarySlot].action+primaryEquipSlots[currentPrimarySlot].barrel.get("metadata/Length")
+	return result
+
+func pullAmmo():
+	var emptyFound = false
+	for ammo in SaveLoad.SaveData["Ammo"]:
+		if int(ammo) == 0 or int(ammo) < 100:
+			emptyFound = true
+			var item = Item.new()
+			var ammoInst = item.loadAsset("Ammo","AmmoTester",true)
+			%LeftHandSlot.add_child(ammoInst)
+	if !emptyFound:
+		%LeftArm.stop()
+		%LeftArm.play("RESET")
+
+func returnAmmo():
+	for child in %LeftHandSlot.get_children():
+		child.queue_free()
+
+func chargeAmmo():
+	var index = 0
+	for ammo in SaveLoad.SaveData["Ammo"]:
+		if int(ammo) < 100:
+			SaveLoad.SaveData["Ammo"][index] = "100"
+		else:
+			index += 1
+
+func takeDamage(shotDamage: int, colliderHit: CollisionShape3D):
+	pass

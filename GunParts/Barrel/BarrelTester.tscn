@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://clnod3novx86t" path="res://Assets/GunParts/Barrel/BarrelTester.glb" id="1_ncvrg"]
 
 [node name="BarrelTester" type="Node3D"]
+metadata/Length = "Short"
 
 [node name="BarrelTester" parent="." instance=ExtResource("1_ncvrg")]
 

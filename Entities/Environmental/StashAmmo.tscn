@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://dhidpefv1qpad"]
+
+[ext_resource type="Script" uid="uid://nl084j2w6gxj" path="res://Scripting/StashAmmo.gd" id="1_uwsyx"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6fs2i"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_uwsyx"]
+
+[node name="StashAmmo" type="Node3D"]
+script = ExtResource("1_uwsyx")
+
+[node name="InteractZone" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="InteractCollision" type="CollisionShape3D" parent="InteractZone"]
+shape = SubResource("BoxShape3D_6fs2i")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="InteractZone"]
+mesh = SubResource("BoxMesh_uwsyx")
+skeleton = NodePath("../..")

@@ -1,7 +1,7 @@
 class_name Item
 extends Node3D
 
-var _type = ""
+var type = ""
 
 func loadAsset(assetType: String, assetName: String, gunTog:bool) -> Node3D:
 	if gunTog == true:

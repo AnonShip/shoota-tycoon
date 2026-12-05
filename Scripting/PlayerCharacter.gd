@@ -1,5 +1,5 @@
 extends CharacterBody3D
-const speed = 5.0
+const speed = 3
 const jumpVelocity = 4
 const gravity = 9.8
 const sensitivity = 0.005
@@ -31,8 +31,13 @@ func _physics_process(_delta: float) -> void:
 	var direction = (transform.basis * Vector3(inputDir.x, 0,inputDir.y)).normalized()
 	if is_on_floor():
 		if direction:
-			velocity.x = direction.x * speed
-			velocity.z = direction.z * speed
+			if Input.is_action_pressed("Dash"):
+				velocity.x = direction.x * (speed + 2)
+				velocity.z = direction.z * (speed + 2)
+				
+			else:
+				velocity.x = direction.x * speed
+				velocity.z = direction.z * speed
 		else:
 			velocity.x = 0
 			velocity.z = 0

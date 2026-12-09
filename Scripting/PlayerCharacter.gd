@@ -1,4 +1,5 @@
 extends CharacterBody3D
+
 const speed = 3
 const jumpVelocity = 4
 const gravity = 9.8
@@ -19,8 +20,8 @@ func _ready():
 func _unhandled_input(event):
 	if event is InputEventMouseMotion:
 		rotate_y(-event.relative.x * sensitivity)
-		%PlayerCam.rotate_x(-event.relative.y * sensitivity)
-		%PlayerCam.rotation.x = clamp(%PlayerCam.rotation.x, deg_to_rad(-80), deg_to_rad(88))
+		%CameraPivot.rotate_x(-event.relative.y * sensitivity)
+		%CameraPivot.rotation.x = clamp(%CameraPivot.rotation.x, deg_to_rad(-80), deg_to_rad(88))
 	if event.is_action_pressed("Esc"):
 		if !inMenu:
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -39,13 +40,25 @@ func _physics_process(_delta: float) -> void:
 		velocity.y = jumpVelocity
 	
 	var inputDir = Input.get_vector("Left","Right","Up","Down")
+	var walkDir = ""
+	if inputDir.y != 0:
+		walkDir = "Forward" if inputDir.y < 0 else "Backward"
+		if walkDir == "Forward":
+			%UpperPivot.get_node("Hips").rotation.y = 45 if inputDir.x < 0 else (-45 if inputDir.x > 0 else 0)
+		if walkDir == "Backward":
+			%UpperPivot.get_node("Hips").rotation.y = -45 if inputDir.x < 0 else (45 if inputDir.x > 0 else 0)
+		%Legs.play("Walk"+walkDir)
+	elif inputDir.x != 0:
+		walkDir = "Left" if inputDir.x < 0 else "Right"
+		%Legs.play("Walk"+walkDir)
+	else:
+		%Legs.play("Idle")
 	var direction = (transform.basis * Vector3(inputDir.x, 0,inputDir.y)).normalized()
 	if is_on_floor():
 		if direction:
 			if Input.is_action_pressed("Dash"):
 				velocity.x = direction.x * (speed + 2)
 				velocity.z = direction.z * (speed + 2)
-				
 			else:
 				velocity.x = direction.x * speed
 				velocity.z = direction.z * speed
@@ -56,13 +69,16 @@ func _physics_process(_delta: float) -> void:
 	if !inMenu:
 		if Input.is_action_just_pressed("Primary"):
 			if primaryEquipSlots[currentPrimarySlot] is Gun and int(SaveLoad.SaveData["Weapon Slots"][currentPrimarySlot]["Loaded Capacity"]) >= (100.0/int(SaveLoad.SaveData["Weapon Slots"][currentPrimarySlot]["Shot Capacity"])) and SaveLoad.SaveData["Weapon Slots"][currentPrimarySlot]["Chambered"]:
-				%RightArm.play("Primary"+rightHandAnimTarget())
+				%PrimaryArm.play("Primary"+rightHandAnimTarget())
 		if Input.is_action_just_pressed("CasterE"):
-			%LeftArm.play("Cast")
+			%CasterArm.play("Cast")
 		if Input.is_action_just_pressed("Reload"):
 			if primaryEquipSlots[currentPrimarySlot] is Gun:
-				if SaveLoad.SaveData["Weapon Slots"][currentPrimarySlot]["Loaded Capacity"] != "100":
-					%RightArm.play("Reload"+rightHandAnimTarget())
+				if int(SaveLoad.SaveData["Weapon Slots"][currentPrimarySlot]["Loaded Capacity"]) != 100:
+					if (primaryEquipSlots[currentPrimarySlot].ammo == null or primaryEquipSlots[currentPrimarySlot].ammo.get_child_count() == 0) and hasChargedAmmo():
+						%PrimaryArm.play("Chamber" + rightHandAnimTarget())
+					elif primaryEquipSlots[currentPrimarySlot].ammo != null and primaryEquipSlots[currentPrimarySlot].ammo.get_child_count() > 0:
+							%PrimaryArm.play("Reload" + rightHandAnimTarget())
 		if Input.is_action_just_pressed("EquipEmpty"):
 			if currentPrimarySlot != 0:
 				swapItem(0)
@@ -112,9 +128,11 @@ func unloadGun():
 	if SaveLoad.SaveData["Weapon Slots"][currentPrimarySlot]["Loaded Capacity"] != "Empty":
 		SaveLoad.SaveData["Ammo"].append(SaveLoad.SaveData["Weapon Slots"][currentPrimarySlot]["Loaded Capacity"])
 		SaveLoad.SaveData["Weapon Slots"][currentPrimarySlot]["Loaded Capacity"] = "Empty"
-	for child in primaryEquipSlots[currentPrimarySlot].ammo.get_children():
-		child.queue_free()
-	SaveLoad.SaveData["Weapon Slots"]["Chambered"] = false
+	if primaryEquipSlots[currentPrimarySlot].ammo != null:
+		if primaryEquipSlots[currentPrimarySlot].ammo.get_child_count() > 0:
+			for child in primaryEquipSlots[currentPrimarySlot].ammo.get_children():
+				child.queue_free()
+	SaveLoad.SaveData["Weapon Slots"][currentPrimarySlot]["Chambered"] = false
 
 func loadGun():
 	SaveLoad.SaveData["Weapon Slots"][currentPrimarySlot]["Loaded Capacity"] = SaveLoad.SaveData["Ammo"].pop_front()
@@ -123,13 +141,19 @@ func loadGun():
 	%RightHandSlot.add_child(primaryEquipSlots[currentPrimarySlot].ammo)
 
 func chamberStart():
-	%RightArm.stop()
+	%PrimaryArm.stop()
 	for ammo in SaveLoad.SaveData["Ammo"]:
 		if int(ammo) > 0:
-			%RightArm.play("Chamber" + rightHandAnimTarget())
+			%PrimaryArm.play("Chamber" + rightHandAnimTarget())
 
 func chamberGun():
 	SaveLoad.SaveData["Weapon Slots"][currentPrimarySlot]["Chambered"] = true
+
+func hasChargedAmmo() -> bool:
+	for ammo in SaveLoad.SaveData["Ammo"]:
+		if int(ammo) == 100:
+			return true
+	return false
 
 func clearRightHand():
 	for child in %RightHandSlot.get_children():
@@ -148,8 +172,8 @@ func pullAmmo():
 			var ammoInst = item.loadAsset("Ammo","AmmoTester",true)
 			%LeftHandSlot.add_child(ammoInst)
 	if !emptyFound:
-		%LeftArm.stop()
-		%LeftArm.play("RESET")
+		%PrimaryArm.stop()
+		%PrimaryArm.play("RESET")
 
 func returnAmmo():
 	for child in %LeftHandSlot.get_children():

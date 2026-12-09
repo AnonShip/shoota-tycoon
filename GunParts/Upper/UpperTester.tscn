@@ -4,4 +4,7 @@
 
 [node name="Upper" type="Node3D"]
 
+[node name="Pivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.267577, 0.0544197, 0)
+
 [node name="UpperTester" parent="." instance=ExtResource("1_fqsow")]

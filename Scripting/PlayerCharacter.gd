@@ -8,6 +8,12 @@ var pauseLoader = preload("res://UI/PauseMenu.tscn")
 var _pauseMenu: CanvasLayer
 var inMenu = false
 
+var standState = "Up"
+var standSize = 2.3
+var standHeight = 1.15
+var crouchSize = 1.6
+var crouchHeight = .8
+
 var hitPoint: Vector3 = Vector3.ZERO
 var primaryEquipSlots = {0:{},1:{},2:{}}
 var currentPrimarySlot: int = 0
@@ -33,9 +39,14 @@ func _unhandled_input(event):
 			get_tree().current_scene.remove_child(_pauseMenu)
 
 func _physics_process(_delta: float) -> void:
+	var targetSize: float =  crouchSize if Input.is_action_pressed("Crouch") else standSize
+	var targetHeight: float = crouchHeight if Input.is_action_pressed("Crouch") else standHeight
+	if targetHeight != %BodyCollision.shape.height:
+		standState = "Down" if Input.is_action_pressed("Crouch") else "Up"
+		%BodyCollision.shape.height = lerp(%BodyCollision.shape.height, targetSize, 30 * _delta)
+		%BodyCollision.position.y = lerp(%BodyCollision.position.y, targetHeight * 0.5, 30 * _delta)
 	if not is_on_floor():
 		velocity.y -= gravity * _delta
-	
 	if Input.is_action_just_pressed("Jump") and is_on_floor():
 		velocity.y = jumpVelocity
 	
@@ -44,15 +55,16 @@ func _physics_process(_delta: float) -> void:
 	if inputDir.y != 0:
 		walkDir = "Forward" if inputDir.y < 0 else "Backward"
 		if walkDir == "Forward":
-			%UpperPivot.get_node("Hips").rotation.y = 45 if inputDir.x < 0 else (-45 if inputDir.x > 0 else 0)
+			%Hips.rotation.y = 45 if inputDir.x < 0 else (-45 if inputDir.x > 0 else 0)
 		if walkDir == "Backward":
-			%UpperPivot.get_node("Hips").rotation.y = -45 if inputDir.x < 0 else (45 if inputDir.x > 0 else 0)
-		%Legs.play("Walk"+walkDir)
+			%Hips.rotation.y = -45 if inputDir.x < 0 else (45 if inputDir.x > 0 else 0)
+		%Legs.play("Walk"+walkDir+standState)
 	elif inputDir.x != 0:
+		%Hips.rotation.y = 0
 		walkDir = "Left" if inputDir.x < 0 else "Right"
-		%Legs.play("Walk"+walkDir)
+		%Legs.play("Walk"+walkDir+standState)
 	else:
-		%Legs.play("Idle")
+		%Legs.play("Idle"+ standState)
 	var direction = (transform.basis * Vector3(inputDir.x, 0,inputDir.y)).normalized()
 	if is_on_floor():
 		if direction:
@@ -116,7 +128,7 @@ func swapItem(index: int):
 			equipItem(index)
 
 func fireGun():
-	var mathHolder = int(SaveLoad.SaveData["Weapon Slots"][currentPrimarySlot]["Loaded Capacity"]) - (100/int(SaveLoad.SaveData["Weapon Slots"][currentPrimarySlot]["Shot Capacity"]))
+	var mathHolder = float(SaveLoad.SaveData["Weapon Slots"][currentPrimarySlot]["Loaded Capacity"]) - (100/float(SaveLoad.SaveData["Weapon Slots"][currentPrimarySlot]["Shot Capacity"]))
 	SaveLoad.SaveData["Weapon Slots"][currentPrimarySlot]["Loaded Capacity"] = str(mathHolder)
 	%CrosshairTargetRay.force_raycast_update()
 	if %CrosshairTargetRay.is_colliding():
